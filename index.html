@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paluri Lanches</title>
+  <meta name="description" content="Paluri Lanches - lanches. Peça pelo WhatsApp!" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23ff6b6b'/%3E%3Ctext x='50' y='58' font-size='40' text-anchor='middle' fill='white' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg:#fff6f2;
+      --accent:#ff6b6b;
+      --muted:#6b6b74;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 18px rgba(17,17,17,0.08);
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#ffffff 0%,var(--bg) 100%);color:#1b1616}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:22px;box-shadow:var(--shadow)}
+    h1{margin:0;font-size:20px}
+    .tag{color:var(--muted);font-size:13px}
+
+    .container{max-width:1100px;margin:18px auto;padding:18px}
+
+    .hero{display:grid;grid-template-columns:1fr;gap:12px;padding:18px;background:linear-gradient(135deg, rgba(255,107,107,0.12), rgba(255,230,200,0.12));border-radius:14px}
+    .hero-row{display:flex;align-items:center;gap:12px}
+    .hero h2{margin:0;font-size:22px}
+    .hero p{margin:4px 0;color:var(--muted)}
+
+    .search-row{display:flex;gap:10px;margin-top:8px}
+    .search-row input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);outline:none}
+    .filters{display:flex;gap:8px}
+    .btn{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(255,107,107,0.16)}
+
+    main{display:grid;grid-template-columns:1fr 340px;gap:22px;margin-top:18px}
+
+    /* product list */
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+    .thumb{width:90px;height:90px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .meta h3{margin:0;font-size:16px}
+    .meta p{margin:6px 0;color:var(--muted);font-size:13px}
+    .price{font-weight:700}
+    .card .actions{margin-left:auto;display:flex;flex-direction:column;gap:8px}
+
+    /* cart */
+    aside{position:relative}
+    .cart{position:sticky;top:18px;background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow)}
+    .cart h3{margin:0 0 8px 0}
+    .cart-list{max-height:360px;overflow:auto;margin-bottom:8px}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px;border-bottom:1px dashed #eee}
+    .cart-item strong{margin-left:auto}
+    .cart-empty{color:var(--muted);padding:12px;text-align:center}
+
+    footer{margin-top:28px;padding:18px 0;color:var(--muted);text-align:center}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.32);z-index:120}
+    .modal.show{display:flex}
+    .modal-card{background:#ffffff;padding:18px;border-radius:12px;max-width:720px;width:94%;box-shadow:0 24px 60px rgba(17,17,17,0.28)}
+
+    /* responsive */
+    @media(min-width:900px){
+      .grid{grid-template-columns:repeat(3,1fr)}
+      .hero{grid-template-columns:1fr 380px}
+    }
+    @media(max-width:720px){
+      main{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .thumb{width:72px;height:72px}
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">P</div>
+      <div>
+        <h1>Paluri Lanches</h1>
+        <div class="tag">Lanches • Refrigerantes</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a href="https://instagram.com/paluri_lanches" target="_blank" rel="noopener" class="btn ghost">Instagram</a>
+      <button id="open-cart" class="btn">Carrinho (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <div>
+        <div class="hero-row">
+          <div style="flex:1">
+            <h2>Seja bem-vindo à Paluri Lanches</h2>
+            <p>Peça online e receba rapidinho — ou retire no local. Confira nossos produtos!</p>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:700">Aberto agora</div>
+            <div class="tag">Entrega e retirada</div>
+          </div>
+        </div>
+
+        <div class="search-row" style="margin-top:12px">
+          <input id="search" placeholder="Buscar" />
+          <div class="filters">
+            <button class="btn ghost" data-filter="all">Todos</button>
+            <button class="btn ghost" data-filter="lanche">Lanche</button>
+            <button class="btn ghost" data-filter="lanche">Bebidas</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220' viewBox='0 0 360 220'%3E%3Crect width='360' height='220' rx='16' fill='%23fff0e6'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%23ff6b6b'%3EPromos do dia%3C/text%3E%3C/svg%3E" alt="Promoções" style="max-width:100%;border-radius:12px;box-shadow:var(--shadow)"/>
+        <div style="width:100%;text-align:right">
+          <small class="tag">Peça pelo WhatsApp e confirme disponibilidade.</small>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section>
+        <h3 style="margin:0 0 10px 0">Produtos</h3>
+        <div id="products" class="grid" aria-live="polite"></div>
+      </section>
+
+      <aside>
+        <div class="cart" aria-labelledby="cart-title">
+          <h3 id="cart-title">Seu pedido</h3>
+          <div class="cart-list" id="cart-list"></div>
+          <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px">
+            <div>
+              <div class="tag">Total</div>
+              <div style="font-size:18px;font-weight:700" id="cart-total">R$ 0,00</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <button id="whatsapp" class="btn">Enviar pelo WhatsApp</button>
+              <button id="clear-cart" class="btn ghost">Limpar</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div>© <strong>Paluri Lanches</strong> — Todos os direitos reservados • Telefone: (14) 9 9892-3245</div>
+    </footer>
+  </div>
+
+  <!-- modal de confirmação (usado para visualizar o resumo antes de abrir WhatsApp) -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Resumo do pedido</h3>
+      <div id="modal-body" style="margin-top:12px"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button id="modal-close" class="btn ghost">Voltar</button>
+        <button id="modal-send" class="btn">Abrir WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Lanches =====
+    const products = [
+      { id: 'p1', name: 'Cachorro Simples', category: 'lanche', price: 16.0, desc: 'Salsicha, Batata Palha e Tomate.', img:'' },
+      { id: 'p2', name: 'Cachorro Bacon', category: 'lanche', price: 20.0, desc: 'Salsicha, Bacon e Tomate.', img:'' },
+      { id: 'p3', name: 'Cachorro Calabresa', category: 'lanche', price: 20.0, desc: 'Salsicha, Calabresa e Tomate.', img:'' },
+      { id: 'p4', name: 'Cachorro Salada', category: 'lanche', price: 18.0, desc: 'Salsicha, Alface, Tomate, Azeitona e Queijo.', img:'' },
+      { id: 'p5', name: 'Cachorro Especial', category: 'lanche', price: 25.0, desc: 'Salsicha, Alface, Tomate, Azeitona, Bacon, Calabresa, Batata Palha e Queijo.', img:'' },
+      { id: 'p6', name: 'Frango Simples', category: 'lanche', price: 23.0, desc: 'Frango, Tomate e Batata Palha.', img:'' },
+      { id: 'p7', name: 'X Frango Salada', category: 'lanche', price: 25.0, desc: 'Frango, Alface, Tomate e Queijo.', img:'' },
+      { id: 'p8', name: 'X Frango Bacon', category: 'lanche', price: 28.0, desc: 'Frango, Alface, Tomate, Queijo e Bacon.', img:'' },
+      { id: 'p9', name: 'X Frango Calabresa', category: 'lanche', price: 28.0, desc: 'Frango, Alface, Tomate, Queijo e Calabresa.', img:'' },
+      { id: 'p10', name: 'X Frango Especial', category: 'lanche', price: 32.0, desc: 'Frango, Alface, Tomate, Azeitona, Bacon, Calabresa, Batata palha e Queijo', img: 'img/frangoespecial' },
+      { id: 'p11', name: 'Hamburguer Simples', category: 'lanche', price: 18.0, desc: 'Hamburguer 90g, Tomate e Batata Palha.', img:'' },
+      { id: 'p12', name: 'X Burguer', category: 'lanche', price: 20.0, desc: 'Hamburguer 90g, Tomate, Batata Palha e Queijo.', img:'' },
+      { id: 'p13', name: 'X Egg', category: 'lanche', price: 22.0, desc: 'Hamburguer 90g, Ovo, Tomate, Batata Palha e Queijo.', img:'' },
+      { id: 'p14', name: 'X Salada', category: 'lanche', price: 22.0, desc: 'Hamburguer 90g, Alface, Tomate, Azeitona e Queijo.', img:'' },
+      { id: 'p15', name: 'X Bacon', category: 'lanche', price: 25.0, desc: 'Hamburguer 90g, Alface, Tomate, Queijo e Bacon.', img:'' },
+      { id: 'p16', name: 'X Calabresa', category: 'lanche', price: 25.0, desc: 'Hamburguer 90g, Alface, Tomate, Queijo e Calabresa.', img:'' },
+      { id: 'p17', name: 'Hamburguer Especial', category: 'Lanche', price: 32.0, desc: 'Hamburguer 90g, Alface, Tomate, Azeitona, Bacon, Calabresa, Batata palha e Queijo', img: '' },
+      { id: 'p18', name: 'X Tudo', category: 'lanche', price: 42.0, desc: 'Hamburguer 90g, Alface, Tomate, Azeitona, Bacon, Calabresa, Frango, Salsicha, Batata palha e Queijo.', img: '' }
+    ];
+
+    // contatos ex: 5511999999999)
+    const WHATSAPP_NUMBER = '5514998923245'; // substitua pelo número real
+
+    // ===== utilitários =====
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    // carrinho
+    let cart = JSON.parse(localStorage.getItem('paluri_cart') || '[]');
+
+    function currency(v){
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function saveCart(){
+      localStorage.setItem('paluri_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    // render produtos
+    function renderProducts(list){
+      const wrap = $('#products');
+      wrap.innerHTML = '';
+      list.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="thumb" style="background:linear-gradient(135deg, #fff0e6, #ffe9e4);"> 
+            <div style="text-align:center">🍔</div>
+          </div>
+          <div class="meta">
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <div class="price">${currency(p.price)}</div>
+          </div>
+          <div class="actions">
+            <div style="display:flex;gap:8px">
+              <input aria-label="Quantidade" type="number" min="1" value="1" style="width:64px;border-radius:8px;padding:8px;border:1px solid #eee" data-id="${p.id}" />
+              <button class="btn" data-add="${p.id}">Adicionar</button>
+            </div>
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function findProduct(id){ return products.find(p=>p.id===id); }
+
+    // adicionar ao carrinho
+    document.addEventListener('click', e => {
+      const add = e.target.closest('[data-add]');
+      if(add){
+        const id = add.getAttribute('data-add');
+        const input = document.querySelector(`input[data-id='${id}']`);
+        let qty = parseInt(input.value) || 1;
+        addToCart(id, qty);
+      }
+    });
+
+    function addToCart(id, qty=1){
+      const prod = findProduct(id);
+      if(!prod) return;
+      const existing = cart.find(c=>c.id===id);
+      if(existing) existing.qty += qty; else cart.push({id: prod.id, name: prod.name, price: prod.price, qty});
+      saveCart();
+      flashAdd(prod.name);
+    }
+
+    function flashAdd(name){
+      const c = document.createElement('div');
+      c.textContent = `${name} adicionado ao carrinho`;
+      c.style.position='fixed';c.style.right='18px';c.style.bottom='18px';c.style.padding='10px 12px';c.style.borderRadius='10px';c.style.background='var(--accent)';c.style.color='#fff';c.style.boxShadow='var(--shadow)';c.style.zIndex=9999;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),1800);
+    }
+
+    function renderCart(){
+      const list = $('#cart-list');
+      list.innerHTML = '';
+      if(cart.length===0){
+        list.innerHTML = '<div class="cart-empty">Seu carrinho está vazio</div>';
+      } else {
+        cart.forEach(item=>{
+          const div = document.createElement('div');
+          div.className='cart-item';
+          div.innerHTML = `
+            <div style="width:52px;height:52px;border-radius:8px;background:#fff0f0;display:flex;align-items:center;justify-content:center">🍽️</div>
+            <div style="flex:1">
+              <div style="font-weight:700">${item.name}</div>
+              <div class="tag">${item.qty} x ${currency(item.price)}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+              <div><strong>${currency(item.price * item.qty)}</strong></div>
+              <div style="display:flex;gap:6px">
+                <button class="btn ghost" data-decrease="${item.id}">-</button>
+                <button class="btn ghost" data-increase="${item.id}">+</button>
+                <button class="btn ghost" data-remove="${item.id}">Remover</button>
+              </div>
+            </div>
+          `;
+          list.appendChild(div);
+        });
+      }
+
+      const total = cart.reduce((s,i)=>s + i.price * i.qty, 0);
+      $('#cart-total').textContent = currency(total);
+      $('#cart-count').textContent = cart.reduce((s,i)=>s+i.qty,0);
+    }
+
+    // manipular botões do carrinho
+    document.addEventListener('click', e => {
+      if(e.target.matches('[data-remove]')){
+        const id = e.target.getAttribute('data-remove'); cart = cart.filter(x=>x.id!==id); saveCart();
+      }
+      if(e.target.matches('[data-decrease]')){
+        const id = e.target.getAttribute('data-decrease'); const it = cart.find(x=>x.id===id); if(it){ it.qty = Math.max(1, it.qty-1); saveCart(); }
+      }
+      if(e.target.matches('[data-increase]')){
+        const id = e.target.getAttribute('data-increase'); const it = cart.find(x=>x.id===id); if(it){ it.qty++; saveCart(); }
+      }
+    });
+
+    // limpar carrinho
+    $('#clear-cart').addEventListener('click', ()=>{ cart = []; saveCart(); });
+
+    // abrir e fechar modal
+    const modal = $('#modal');
+    function openModal(){
+      const body = $('#modal-body');
+      if(cart.length===0){ body.innerHTML = '<div class="cart-empty">Carrinho vazio</div>'; }
+      else{
+        body.innerHTML = '';
+        cart.forEach(i=>{
+          const el = document.createElement('div');
+          el.style.display='flex';el.style.justifyContent='space-between';el.style.padding='6px 0';
+          el.innerHTML = `<div>${i.qty} × ${i.name}</div><div>${currency(i.qty * i.price)}</div>`;
+          body.appendChild(el);
+        });
+        const total = cart.reduce((s,i)=>s + i.price * i.qty, 0);
+        const totEl = document.createElement('div'); totEl.style.marginTop='12px'; totEl.style.fontWeight='700'; totEl.textContent = 'Total: ' + currency(total);
+        body.appendChild(totEl);
+      }
+      modal.classList.add('show'); modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
+
+    $('#open-cart').addEventListener('click', ()=>{ openModal(); });
+    $('#modal-close').addEventListener('click', ()=>{ closeModal(); });
+    modal.addEventListener('click', e=>{ if(e.target===modal) closeModal(); });
+
+    // enviar por WhatsApp: montar mensagem
+    function buildWhatsAppMessage(){
+      if(cart.length===0) return '';
+      let msg = `Olá, gostaria de fazer o pedido:%0A`;
+      cart.forEach(i=>{ msg += `${i.qty} x ${i.name} - R$ ${ (i.price * i.qty).toFixed(2) }%0A`; });
+      const total = cart.reduce((s,i)=>s + i.price * i.qty, 0);
+      msg += `%0ATotal: R$ ${total.toFixed(2)}%0A`;
+      msg += `%0ANome:%0AEndereço/Retirada:%0AObservações:`;
+      return msg;
+    }
+
+    $('#modal-send').addEventListener('click', ()=>{
+      const msg = buildWhatsAppMessage();
+      if(!msg) return alert('Seu carrinho está vazio');
+      // abrir WhatsApp Web / App
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      window.open(url, '_blank');
+    });
+
+    $('#whatsapp').addEventListener('click', ()=>{
+      openModal();
+    });
+
+    // pesquisa e filtros
+    $('#search').addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = products.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+      renderProducts(filtered);
+    });
+
+    $$('.filters button, .search-row .btn.ghost').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const f = btn.getAttribute('data-filter');
+        if(!f || f==='all') renderProducts(products);
+        else renderProducts(products.filter(p=>p.category===f));
+      });
+    });
+
+    // inicialização
+    renderProducts(products);
+    renderCart();
+
+    // exemplo: limpar carrinho ao fechar aba (opcional)
+    // window.addEventListener('beforeunload', ()=> localStorage.removeItem('paluri_cart'));
+  </script>
+</body>
+</html>
